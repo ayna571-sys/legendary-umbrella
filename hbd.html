@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Leo Perdyano!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #87CEEB, #FFB6C1); /* Biru dan pink gradient */
+            color: #333;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        header {
+            padding: 50px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            margin: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-size: 3em;
+            color: #FF69B4; /* Pink */
+            margin: 0;
+        }
+        h2 {
+            font-size: 1.5em;
+            color: #4169E1; /* Biru */
+        }
+        .cake {
+            width: 300px;
+            height: 200px;
+            background: url('https://via.placeholder.com/300x200/FFD700/000?text=Cake') no-repeat center;
+            background-size: cover;
+            margin: 20px auto;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .cake:hover {
+            transform: scale(1.1);
+        }
+        .letter {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .letter:hover {
+            background-color: rgba(255, 182, 193, 0.5); /* Pink hover */
+        }
+        .message {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            font-style: italic;
+        }
+        .interactive {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 20px;
+            background-color: #87CEEB; /* Biru */
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .interactive:hover {
+            background-color: #FF69B4; /* Pink */
+        }
+        footer {
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            margin-top: 20px;
+        }
+        @keyframes confetti {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #FFD700;
+            animation: confetti 3s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Selamat Ulang Tahun, Leo Perdyano!</h1>
+        <h2>Happy 19th Birthday! 🎉</h2>
+        <p>Dari Ayna, dengan cinta dan harapan terbaik untukmu.</p>
+    </header>
+
+    <div class="cake" id="cake" onclick="celebrate()"></div>
+    <p>Klik kue untuk pesta!</p>
+
+    <div class="letter" onclick="showMessage()">
+        <h3>Klik Surat Ini untuk Membaca Harapan dan Doa</h3>
+        <p>Surat spesial dari Ayna...</p>
+    </div>
+
+    <div class="message" id="message">
+        <h3>Harapan dan Doa untuk Leo</h3>
+        <p>Leo, di ulang tahunmu yang ke-19, aku berharap kamu selalu bahagia, sehat, dan sukses dalam segala hal. Semoga impianmu tercapai, dan cinta selalu menemanimu. Doaku, semoga Allah selalu melindungi dan memberkati langkah-langkahmu. Aku sayang kamu! 💖</p>
+        <p>Happy Birthday, my love! May your days be filled with joy and your heart with love. - Ayna</p>
+    </div>
+
+    <div>
+        <button class="interactive" onclick="alert('Leo, kamu adalah cahaya dalam hidupku!')">Klik untuk Pesan Romantis</button>
+        <button class="interactive" onclick="alert('Semoga tahun ini penuh kebahagiaan dan petualangan baru!')">Klik untuk Harapan</button>
+        <button class="interactive" onclick="alert('Aku selalu ada untukmu, Leo. Selamat ulang tahun!')">Klik untuk Doa</button>
+        <button class="interactive" onclick="alert('From Ayna with love: You are my everything!')">Klik untuk Sedikit Inggris</button>
+    </div>
+
+    <footer>
+        <p>Dibuat dengan cinta oleh Ayna untuk Leo. © 2023</p>
+    </footer>
+
+    <script>
+        function celebrate() {
+            // Animasi konfeti sederhana
+            for (let i = 0; i < 50; i++) {
+                let confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+            alert('Selamat ulang tahun! Pesta dimulai! 🎂');
+        }
+
+        function showMessage() {
+            let message = document.getElementById('message');
+            message.style.display = message.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>
